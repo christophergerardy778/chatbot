@@ -12,7 +12,11 @@ export class DrizzelConnection {
     this.connection = drizzle(this.pool);
   }
 
+  get database(): NodePgDatabase {
+    return this.connection;
+  }
+
   async close(): Promise<void> {
-    this.pool.end();
+    await this.pool.end();
   }
 }
