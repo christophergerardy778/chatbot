@@ -14,3 +14,4 @@ This project is an IA chat example using OLLAMA
 
 - Files are **Kebab-case**
 - Use-cases name should start with **add, update, delete, get** prefix and only must have one reponsability
+- Use-cases must have only one public main method named **execute** example Usecase.execute
