@@ -1,1 +1,1 @@
-export { default } from "common/prettier";
+export { default } from "@christophergerardy778/common/prettier";
