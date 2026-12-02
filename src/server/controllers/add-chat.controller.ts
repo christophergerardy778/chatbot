@@ -1,6 +1,10 @@
 import type { Context } from "hono";
 import { inject, injectable } from "tsyringe";
-import { UniqueId, type AddChatInput, type AddChatOutput } from "common";
+import {
+  UniqueId,
+  type AddChatInput,
+  type AddChatOutput,
+} from "@christophergerardy778/common";
 import { Chat } from "../../core/chat/domain/chat.ts";
 import type { AddChat } from "../../core/chat/app/add-chat.ts";
 import { AddChatToken } from "../../core/chat/infrastructure/di/tokens.ts";
