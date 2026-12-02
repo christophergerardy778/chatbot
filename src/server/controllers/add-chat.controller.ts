@@ -1,0 +1,34 @@
+import type { Context } from "hono";
+import { inject, injectable } from "tsyringe";
+import { UniqueId, type AddChatInput, type AddChatOutput } from "common";
+import { Chat } from "../../core/chat/domain/chat.ts";
+import type { AddChat } from "../../core/chat/app/add-chat.ts";
+import { AddChatToken } from "../../core/chat/infrastructure/di/tokens.ts";
+
+@injectable()
+export class AddChatController {
+  constructor(
+    @inject(AddChatToken)
+    private readonly addChat: AddChat
+  ) {}
+
+  async send(context: Context) {
+    const body = await context.req.json<AddChatInput>();
+
+    const chat = Chat.empty({
+      id: UniqueId.generate(),
+      userId: body.userId,
+      content: body.content,
+    });
+
+    await this.addChat.execute(chat);
+
+    return context.json<AddChatOutput>(
+      {
+        id: chat.id,
+        name: chat.name,
+      },
+      201
+    );
+  }
+}

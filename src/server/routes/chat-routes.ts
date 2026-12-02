@@ -1,23 +1,22 @@
 import { Hono } from "hono";
 import { zValidator } from "@hono/zod-validator";
-import { GenerateChatResponseControllerToken } from "../di/tokens.ts";
 import { type DependencyContainer } from "tsyringe";
-import type { GenerateChatResponseController } from "../controllers/generate-chat-response.controller.ts";
-import { generateChatResponseInputSchema } from "common";
+import { addChatInputSchema } from "common";
 import { validationErrorHandler } from "../middlewares/validation-error-handler.ts";
+import { AddChatControllerToken } from "../di/tokens.ts";
+import type { AddChatController } from "../controllers/add-chat.controller.ts";
 
 export const createChatRouter = (container: DependencyContainer) => {
   const router = new Hono();
 
-  const generateChatReponseController =
-    container.resolve<GenerateChatResponseController>(
-      GenerateChatResponseControllerToken
-    );
+  const createChatController: AddChatController = container.resolve(
+    AddChatControllerToken
+  );
 
   router.post(
-    "/",
-    zValidator("json", generateChatResponseInputSchema, validationErrorHandler),
-    (context) => generateChatReponseController.send(context)
+    "/create",
+    zValidator("json", addChatInputSchema, validationErrorHandler),
+    (context) => createChatController.send(context)
   );
 
   return router;

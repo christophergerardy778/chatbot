@@ -8,4 +8,10 @@ export class Chat {
     public readonly factsUntilSequence: number,
     public readonly createdAt: Date
   ) {}
+
+  public static empty(
+    data: Pick<Chat, "id" | "userId"> & { content: string }
+  ): Chat {
+    return new Chat(data.id, data.userId, data.content, "", 0, 0, new Date());
+  }
 }

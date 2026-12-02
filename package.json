@@ -13,7 +13,8 @@
   "dependencies": {
     "@hono/node-server": "^2.1.6",
     "@hono/zod-validator": "^0.9.1",
-    "common": "file:../common/common-1.1.2.tgz",
+    "common": "file:../common/common-1.1.9.tgz",
+    "dotenv": "^18.0.10",
     "drizzle-orm": "^0.45.4",
     "hono": "^4.13.16",
     "ollama": "^0.6.4",

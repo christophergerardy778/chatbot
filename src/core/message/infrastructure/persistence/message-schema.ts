@@ -14,12 +14,19 @@ export const messageRoles = pgEnum("message_role", [
   "assistant",
 ]);
 
+export const messageStatuses = pgEnum("message_status", [
+  "PENDING",
+  "COMPLETED",
+  "ERROR",
+]);
+
 export const messages = pgTable("messages", {
   id: uuid("id").defaultRandom().primaryKey(),
   chatId: uuid("chat_id")
     .notNull()
     .references(() => chats.id),
   role: messageRoles("role").notNull(),
+  status: messageStatuses("status").notNull().default("PENDING"),
   content: text("content").notNull(),
   sequence: integer("sequence").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true })

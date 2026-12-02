@@ -1,3 +1,1 @@
-export const GenerateChatResponseControllerToken = Symbol(
-  "GenerateChatResponseController"
-);
+export const AddChatControllerToken = Symbol("AddChatController");
