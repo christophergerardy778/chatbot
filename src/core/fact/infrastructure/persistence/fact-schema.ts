@@ -1,4 +1,5 @@
 import { pgTable, text, uuid } from "drizzle-orm/pg-core";
+
 import { chats } from "../../../chat/infrastructure/persistence/chat-schema.js";
 import { messages } from "../../../message/infrastructure/persistence/message-schema.js";
 

@@ -1,6 +1,8 @@
-import { Hono } from "hono";
 import { serve } from "@hono/node-server";
+import { Hono } from "hono";
+
 import { appContainer } from "../app-container.ts";
+
 import { createChatRouter } from "./routes/chat-routes.ts";
 
 export const startServer = async () => {

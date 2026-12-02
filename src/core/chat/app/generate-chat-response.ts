@@ -1,7 +1,9 @@
 import { inject, injectable } from "tsyringe";
-import { ChatLanguageModelToken } from "../infrastructure/di/tokens.ts";
-import type { ChatLanguageModel } from "./ports/chat-language-model.ts";
+
 import { Message } from "../../message/domain/message.ts";
+import { ChatLanguageModelToken } from "../infrastructure/di/tokens.ts";
+
+import type { ChatLanguageModel } from "./ports/chat-language-model.ts";
 
 @injectable()
 export class GenerateChatResponse {

@@ -1,4 +1,4 @@
-import { drizzle, NodePgDatabase } from "drizzle-orm/node-postgres";
+import { NodePgDatabase, drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { injectable } from "tsyringe";
 

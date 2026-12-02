@@ -1,11 +1,12 @@
 import {
+  integer,
   pgEnum,
   pgTable,
   text,
   timestamp,
   uuid,
-  integer,
 } from "drizzle-orm/pg-core";
+
 import { chats } from "../../../chat/infrastructure/persistence/chat-schema.js";
 
 export const messageRoles = pgEnum("message_role", [

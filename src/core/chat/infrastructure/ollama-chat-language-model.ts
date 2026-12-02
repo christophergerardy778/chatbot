@@ -1,5 +1,6 @@
 import { Ollama } from "ollama";
 import { injectable } from "tsyringe";
+
 import type { Message } from "../../message/domain/message.ts";
 import type { ChatLanguageModel } from "../app/ports/chat-language-model.ts";
 

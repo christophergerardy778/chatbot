@@ -1,7 +1,9 @@
 import { inject, injectable } from "tsyringe";
+
+import { DrizzelConnection } from "../../../shared/infrastructure/persistence/drizzle-connection.ts";
 import type { ChatRepository } from "../../app/ports/chat-repository.ts";
 import type { Chat } from "../../domain/chat.ts";
-import { DrizzelConnection } from "../../../shared/infrastructure/persistence/drizzle-connection.ts";
+
 import { chats } from "./chat-schema.ts";
 
 @injectable()
