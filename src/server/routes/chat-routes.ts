@@ -5,6 +5,7 @@ import { type DependencyContainer } from "tsyringe";
 
 import type { AddChatController } from "../controllers/add-chat.controller.ts";
 import { AddChatControllerToken } from "../di/tokens.ts";
+import { requireUserId } from "../middlewares/require-user-id.ts";
 import { validationErrorHandler } from "../middlewares/validation-error-handler.ts";
 
 export const createChatRouter = (container: DependencyContainer) => {
@@ -16,6 +17,7 @@ export const createChatRouter = (container: DependencyContainer) => {
 
   router.post(
     "/create",
+    requireUserId,
     zValidator("json", addChatInputSchema, validationErrorHandler),
     (context) => createChatController.send(context)
   );

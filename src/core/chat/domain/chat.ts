@@ -6,12 +6,14 @@ export class Chat {
     public readonly summary: string,
     public readonly nextSequence: number,
     public readonly factsUntilSequence: number,
-    public readonly createdAt: Date
+    public readonly createdAt: Date,
+    public readonly lastActivityAt: Date
   ) {}
 
   public static empty(
     data: Pick<Chat, "id" | "userId"> & { content: string }
   ): Chat {
-    return new Chat(data.id, data.userId, data.content, "", 0, 0, new Date());
+    const now = new Date();
+    return new Chat(data.id, data.userId, data.content, "", 0, 0, now, now);
   }
 }

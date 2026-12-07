@@ -22,8 +22,8 @@ export class AddChatController {
 
     const chat = Chat.empty({
       id: UniqueId.generate(),
-      userId: body.userId,
       content: body.content,
+      userId: context.req.header("user-id") as string,
     });
 
     await this.addChat.execute(chat);
