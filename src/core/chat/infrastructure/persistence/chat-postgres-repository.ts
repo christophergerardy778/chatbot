@@ -48,16 +48,18 @@ export class ChatPostgresRepository implements ChatRepository {
       .orderBy(desc(chats.lastActivityAt), desc(chats.id))
       .limit(limit + 1);
 
+    let nextCursor = null;
     const hasMore = rows.length > limit;
     const lastItem = rows.at(-1);
 
+    if (hasMore && lastItem) {
+      nextCursor = ChatCursor.of(lastItem.lastActivityAt, lastItem.id).encode();
+    }
+
     return Page.of({
       hasMore,
-      items: rows,
-      nextCursor:
-        hasMore && lastItem
-          ? ChatCursor.of(lastItem.lastActivityAt, lastItem.id).encode()
-          : null,
+      items: rows.slice(0, limit),
+      nextCursor: nextCursor,
     });
   }
 }
