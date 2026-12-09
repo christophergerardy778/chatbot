@@ -1,6 +1,7 @@
 import {
   type AddChatInput,
   type AddChatOutput,
+  RESPONSE,
   UniqueId,
 } from "@christophergerardy778/common";
 import type { Context } from "hono";
@@ -33,7 +34,7 @@ export class AddChatController {
         id: chat.id,
         name: chat.name,
       },
-      201
+      RESPONSE.CREATED
     );
   }
 }

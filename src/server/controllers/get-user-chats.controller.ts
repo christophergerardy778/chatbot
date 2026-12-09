@@ -1,4 +1,7 @@
-import type { GetUserChatsOutput } from "@christophergerardy778/common";
+import {
+  type GetUserChatsOutput,
+  isUndefined,
+} from "@christophergerardy778/common";
 import type { Context } from "hono";
 import { inject, injectable } from "tsyringe";
 
@@ -15,13 +18,11 @@ export class GetUserChatsController {
 
   public async send(context: Context): Promise<Response> {
     const cursor = context.req.query("cursor");
-    const limit = context.req.query("limit") || "10";
-    const userId = context.req.header("user-id") as string;
 
     const result = await this.getUserChats.execute({
-      userId,
-      limit: Number(limit),
-      cursor: cursor ? ChatCursor.decode(cursor) : undefined,
+      userId: context.req.header("user-id")!,
+      limit: Number(context.req.query("limit")) || 10,
+      cursor: !isUndefined(cursor) ? ChatCursor.decode(cursor) : undefined,
     });
 
     return context.json<GetUserChatsOutput>({

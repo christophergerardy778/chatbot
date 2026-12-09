@@ -1,4 +1,7 @@
-import { addChatInputSchema } from "@christophergerardy778/common";
+import {
+  addChatInputSchema,
+  getUserChatsInputSchema,
+} from "@christophergerardy778/common";
 import { zValidator } from "@hono/zod-validator";
 import { Hono } from "hono";
 import type { DependencyContainer } from "tsyringe";
@@ -9,6 +12,7 @@ import {
   AddChatControllerToken,
   GetUserChatsControllerToken,
 } from "../di/tokens.ts";
+import { parseChatCursor } from "../middlewares/parse-chat-cursor.ts";
 import { requireUserId } from "../middlewares/require-user-id.ts";
 import { validationErrorHandler } from "../middlewares/validation-error-handler.ts";
 
@@ -30,8 +34,12 @@ export const createChatRouter = (container: DependencyContainer) => {
     (context) => createChatController.send(context)
   );
 
-  router.get("/conversations", requireUserId, (context) =>
-    getUserChats.send(context)
+  router.get(
+    "/list",
+    requireUserId,
+    zValidator("query", getUserChatsInputSchema, validationErrorHandler),
+    parseChatCursor,
+    (context) => getUserChats.send(context)
   );
 
   return router;
