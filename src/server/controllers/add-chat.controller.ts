@@ -1,38 +1,38 @@
 import {
   type AddChatInput,
   type AddChatOutput,
+  type CommandBus,
   RESPONSE,
   UniqueId,
 } from "@christophergerardy778/common";
 import type { Context } from "hono";
 import { inject, injectable } from "tsyringe";
 
-import type { AddChat } from "../../core/chat/app/add-chat.ts";
-import { Chat } from "../../core/chat/domain/chat.ts";
-import { AddChatToken } from "../../core/chat/infrastructure/di/tokens.ts";
+import { AddChatCommand } from "../../core/chat/app/add-chat/add-chat-command.ts";
+import { CommandBusToken } from "../../core/shared/infrastructure/di/tokens.ts";
 
 @injectable()
 export class AddChatController {
   constructor(
-    @inject(AddChatToken)
-    private readonly addChat: AddChat
+    @inject(CommandBusToken)
+    private readonly commandBus: CommandBus
   ) {}
 
   async send(context: Context) {
     const body = await context.req.json<AddChatInput>();
 
-    const chat = Chat.empty({
+    const addChatCommand = new AddChatCommand({
       id: UniqueId.generate(),
       content: body.content,
       userId: context.req.header("user-id") as string,
     });
 
-    await this.addChat.execute(chat);
+    await this.commandBus.dispatch(addChatCommand);
 
     return context.json<AddChatOutput>(
       {
-        id: chat.id,
-        name: chat.name,
+        id: addChatCommand.id,
+        name: addChatCommand.content,
       },
       RESPONSE.CREATED
     );

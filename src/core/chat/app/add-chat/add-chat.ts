@@ -1,9 +1,8 @@
 import { inject, injectable } from "tsyringe";
 
-import type { Chat } from "../domain/chat.ts";
-import { ChatRepositoryToken } from "../infrastructure/di/tokens.ts";
-
-import type { ChatRepository } from "./ports/chat-repository.ts";
+import type { Chat } from "../../domain/chat.ts";
+import { ChatRepositoryToken } from "../../infrastructure/di/tokens.ts";
+import type { ChatRepository } from "../ports/chat-repository.ts";
 
 @injectable()
 export class AddChat {
