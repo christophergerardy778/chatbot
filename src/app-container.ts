@@ -2,6 +2,9 @@ import type {
   Command,
   CommandBus,
   CommandHandler,
+  QueryBus,
+  QueryHandler,
+  QueryResult,
 } from "@christophergerardy778/common";
 import "dotenv/config";
 import { container } from "tsyringe";
@@ -9,6 +12,7 @@ import { container } from "tsyringe";
 import { AddChatCommandHandler } from "./core/chat/app/add-chat/add-chat-command-handler.ts";
 import { AddChat } from "./core/chat/app/add-chat/add-chat.ts";
 import { GenerateChatResponse } from "./core/chat/app/generate-chat-response.ts";
+import { GetUserChatsQueryHandler } from "./core/chat/app/get-user-chats/get-user-chats-query-handler.ts";
 import { GetUserChats } from "./core/chat/app/get-user-chats/index.ts";
 import type { ChatLanguageModel } from "./core/chat/app/ports/chat-language-model.ts";
 import type { ChatRepository } from "./core/chat/app/ports/chat-repository.ts";
@@ -26,8 +30,12 @@ import { InMemoryCommandBus } from "./core/shared/infrastructure/command-bus/in-
 import {
   CommandBusToken,
   CommandHandlerToken,
+  QueryBusToken,
+  QueryHandlerToken,
 } from "./core/shared/infrastructure/di/tokens.ts";
 import { DrizzelConnection } from "./core/shared/infrastructure/persistence/drizzle-connection.ts";
+import { InMemoryQueryBus } from "./core/shared/infrastructure/query-bus/in-memory-query-bus.ts";
+import { QueryHandlers } from "./core/shared/infrastructure/query-bus/query-handlers.ts";
 
 import { AddChatController } from "./server/controllers/add-chat.controller.ts";
 import { GetUserChatsController } from "./server/controllers/get-user-chats.controller.ts";
@@ -62,6 +70,10 @@ container.register(GetUserChatsToken, {
   useClass: GetUserChats,
 });
 
+container.register(QueryHandlerToken, {
+  useClass: GetUserChatsQueryHandler,
+});
+
 container.register(CommandHandlerToken, {
   useClass: AddChatCommandHandler,
 });
@@ -71,6 +83,15 @@ container.registerInstance<CommandBus>(
   new InMemoryCommandBus(
     new CommandHandlers(
       container.resolveAll<CommandHandler<Command>>(CommandHandlerToken)
+    )
+  )
+);
+
+container.registerInstance<QueryBus>(
+  QueryBusToken,
+  new InMemoryQueryBus(
+    new QueryHandlers(
+      container.resolveAll<QueryHandler<QueryResult>>(QueryHandlerToken)
     )
   )
 );

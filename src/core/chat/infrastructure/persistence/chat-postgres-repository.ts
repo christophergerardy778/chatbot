@@ -3,8 +3,8 @@ import { inject, injectable } from "tsyringe";
 
 import { Page } from "../../../shared/app/page.ts";
 import { DrizzelConnection } from "../../../shared/infrastructure/persistence/drizzle-connection.ts";
-import { ChatCursor } from "../../app/ports/chat-cursor.ts";
-import type { ChatItem } from "../../app/ports/chat-item.ts";
+import { ChatCursor } from "../../app/get-user-chats/chat-cursor.ts";
+import type { ChatItem } from "../../app/get-user-chats/chat-item.ts";
 import type { ChatRepository } from "../../app/ports/chat-repository.ts";
 import type { Chat } from "../../domain/chat.ts";
 

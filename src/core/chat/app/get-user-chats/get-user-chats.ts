@@ -1,10 +1,9 @@
 import { inject, injectable } from "tsyringe";
 
-import type { Page } from "../../../shared/app/page.ts";
 import { ChatRepositoryToken } from "../../infrastructure/di/tokens.ts";
-import type { ChatItem } from "../ports/chat-item.ts";
 import type { ChatRepository } from "../ports/chat-repository.ts";
 
+import type { GetUserChatsQueryResult } from "./get-user-chats-query-result.ts";
 import type { GetUserChatsQuery } from "./get-user-chats.query.ts";
 
 @injectable()
@@ -14,7 +13,9 @@ export class GetUserChats {
     private readonly chatRepository: ChatRepository
   ) {}
 
-  public async execute(query: GetUserChatsQuery): Promise<Page<ChatItem>> {
+  public async execute(
+    query: GetUserChatsQuery
+  ): Promise<GetUserChatsQueryResult> {
     return this.chatRepository.getByUserId(
       query.userId,
       query.limit,

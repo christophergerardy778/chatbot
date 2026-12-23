@@ -1,4 +1,8 @@
-import type { Command, CommandHandler } from "@christophergerardy778/common";
+import {
+  type Command,
+  type CommandHandler,
+  CommandHandlerNotRegisteredError,
+} from "@christophergerardy778/common";
 
 export class CommandHandlers extends Map<string, CommandHandler<Command>> {
   constructor(commandHandlers: CommandHandler<Command>[]) {
@@ -13,9 +17,7 @@ export class CommandHandlers extends Map<string, CommandHandler<Command>> {
     const handler = super.get(command.constructor.name);
 
     if (!handler) {
-      throw new Error(
-        `No handler found for command: ${command.constructor.name}`
-      );
+      throw new CommandHandlerNotRegisteredError(command.constructor.name);
     }
 
     return handler;

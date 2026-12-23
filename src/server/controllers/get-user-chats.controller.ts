@@ -5,8 +5,8 @@ import {
 import type { Context } from "hono";
 import { inject, injectable } from "tsyringe";
 
+import { ChatCursor } from "../../core/chat/app/get-user-chats/chat-cursor.ts";
 import type { GetUserChats } from "../../core/chat/app/get-user-chats/index.ts";
-import { ChatCursor } from "../../core/chat/app/ports/chat-cursor.ts";
 import { GetUserChatsToken } from "../../core/chat/infrastructure/di/tokens.ts";
 
 import { toGetUserChatsOutput } from "../mappers/chat/get-user-chats.mapper.ts";

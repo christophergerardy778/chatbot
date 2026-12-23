@@ -1,6 +1,6 @@
 import type { GetUserChatsOutput } from "@christophergerardy778/common";
 
-import type { ChatItem } from "../../../core/chat/app/ports/chat-item.ts";
+import type { ChatItem } from "../../../core/chat/app/get-user-chats/chat-item.ts";
 import type { Page } from "../../../core/shared/app/page.ts";
 
 export function toGetUserChatsOutput(page: Page<ChatItem>): GetUserChatsOutput {

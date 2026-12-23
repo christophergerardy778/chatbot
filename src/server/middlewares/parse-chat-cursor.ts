@@ -1,7 +1,7 @@
 import { isUndefined } from "@christophergerardy778/common";
 import { createMiddleware } from "hono/factory";
 
-import { ChatCursor } from "../../core/chat/app/ports/chat-cursor.ts";
+import { ChatCursor } from "../../core/chat/app/get-user-chats/chat-cursor.ts";
 
 import { chatCursorPayloadSchema } from "../schemas/chat-cursor.schema.ts";
 
